@@ -103,7 +103,7 @@ export const App: React.FC = () => {
       {/* Experience Pipeline: Hero → Work → About → Skills → Contact */}
       <main ref={mainRef} className="relative w-full min-h-screen" style={{ backgroundColor: '#1A2B22' }}>
         <>
-          <OpeningScene />
+          <OpeningScene isRevealed={!showLoader} />
           <EditorialGallery />
           <Introduction />
           <EngineeringStack />

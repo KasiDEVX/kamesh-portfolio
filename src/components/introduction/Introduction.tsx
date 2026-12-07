@@ -25,7 +25,7 @@ export const Introduction: React.FC = () => {
     >
       {/* Scene 01: Large Editorial Philosophy */}
       <div className="scene-philosophy min-h-[48vh] flex flex-col justify-center max-w-[1280px] mx-auto px-8 pt-28 pb-12">
-        <span className="text-xs uppercase tracking-[0.25em] text-accent font-semibold mb-6 animate-fade-rise">
+        <span className="font-mono text-xs tracking-[0.02em] text-accent font-medium mb-6 animate-fade-rise">
           02 / Philosophy
         </span>
         <MagicText
@@ -42,20 +42,18 @@ export const Introduction: React.FC = () => {
       <div className="scene-who-i-am py-20 md:py-24 border-t border-neutral/5 bg-transparent">
         <div className="max-w-[1280px] mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-5 flex justify-center lg:justify-start s2-visual">
-            <div className="relative w-full max-w-[460px] overflow-hidden rounded-lg border border-neutral/10 bg-surface/20 shadow-2xl shadow-background/25">
+            <div className="relative w-full max-w-[460px] overflow-hidden rounded-xl border border-border-light bg-surface/20">
               <img
                 src={aboutPortrait}
                 alt="Kamesh portrait"
                 className="aspect-[4/5] w-full object-cover grayscale-[12%] contrast-[1.03]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-accent/10" />
-              <div className="absolute inset-x-6 bottom-6 h-px bg-neutral/20" />
             </div>
           </div>
 
           <div className="lg:col-span-7 flex flex-col gap-5 max-w-[620px]">
             <div className="s2-text">
-              <span className="text-xs uppercase tracking-[0.25em] text-accent font-semibold">
+              <span className="font-mono text-xs tracking-[0.02em] text-accent font-medium">
                 About Me
               </span>
               <MagicText
@@ -80,7 +78,7 @@ export const Introduction: React.FC = () => {
         <div className="max-w-[1280px] mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 relative">
           <div className="lg:col-span-3">
             <div className="sticky top-32 flex flex-col gap-2">
-              <span className="text-xs uppercase tracking-[0.25em] text-accent font-semibold">
+              <span className="font-mono text-xs tracking-[0.02em] text-accent font-medium">
                 02.1 / Studies
               </span>
               <h3 className="font-display text-2xl text-neutral font-light mt-2">
@@ -159,15 +157,12 @@ export const Introduction: React.FC = () => {
               <blockquote className="max-w-[680px] font-display text-2xl md:text-3xl text-neutral/85 font-light leading-[1.35]">
                 Build slowly enough to understand the system. Then make the result feel simple.
               </blockquote>
-              <div className="mt-8 text-neutral/40">
-                <p
-                  className="text-2xl leading-none"
-                  style={{ fontFamily: '"Segoe Script", "Bradley Hand ITC", cursive' }}
-                >
+              <div className="mt-8 text-neutral/60">
+                <p className="font-display text-2xl leading-none">
                   Kamesh R
                 </p>
-                <p className="mt-3 font-body text-xs tracking-[0.18em] uppercase">
-                  Building software with purpose.
+                <p className="mt-2 font-mono text-xs tracking-[0.02em] text-neutral/45">
+                  Building software with purpose
                 </p>
               </div>
             </div>

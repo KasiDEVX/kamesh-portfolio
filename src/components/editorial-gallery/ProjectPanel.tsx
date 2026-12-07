@@ -29,13 +29,13 @@ interface ProjectPanelProps {
 
 const ScatteredTextPanel: React.FC<{ project: ProjectData; onClick?: () => void }> = ({ project, onClick }) => (
   <motion.div
-    className={`panel flex-shrink-0 flex flex-col justify-center items-start text-left p-8 bg-surface/10 border border-neutral/5 rounded-sm group ${project.widthClass} ${project.alignClass} ${project.marginClass}`}
+    className={`panel flex-shrink-0 flex flex-col justify-center items-start text-left p-8 bg-surface/10 border border-neutral/10 rounded-xl group ${project.widthClass} ${project.alignClass} ${project.marginClass}`}
     onClick={onClick}
-    whileHover={{ y: -4, transition: { duration: 0.3 } }}
+    whileHover={{ y: -4, transition: { duration: 0.2 } }}
     whileTap={{ scale: 0.98 }}
     style={{ cursor: onClick ? 'pointer' : 'default' }}
   >
-    <span className="text-[10px] uppercase tracking-[0.3em] text-accent font-semibold mb-6">
+    <span className="font-mono text-xs tracking-[0.02em] text-accent font-medium mb-6">
       {project.category}
     </span>
     <h3 className="font-display text-3xl md:text-5xl text-neutral font-light leading-[1.1]">

@@ -4,51 +4,25 @@ import { initHeroScrollAnimation, initHeroEntrance } from '@/animations/hero';
 import heroVideo from '@/assets/hero.webm';
 import heroFallback from '@/assets/hero_fallback.jpg';
 
-export const OpeningScene: React.FC = () => {
+interface OpeningSceneProps {
+  isRevealed?: boolean;
+}
+
+export const OpeningScene: React.FC<OpeningSceneProps> = ({ isRevealed = true }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoWrapperRef = useRef<HTMLDivElement>(null);
   const contentWrapperRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const hasStartedAfterRevealRef = useRef(false);
 
-  const [videoStatus, setVideoStatus] = useState<'playing' | 'fading' | 'ended'>('playing');
-  const videoStatusRef = useRef(videoStatus);
-  videoStatusRef.current = videoStatus;
-  
   const [isIntersecting, setIsIntersecting] = useState(true);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
-
-  // Preload fallback image
-  useEffect(() => {
-    if (videoStatus === 'playing') {
-      const img = new Image();
-      img.src = heroFallback;
-    }
-  }, [videoStatus]);
-
-  // Ensure DOM muted property is set so browser autoplay policy is satisfied
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.muted = true;
-      videoRef.current.defaultMuted = true;
-      videoRef.current.play().catch(() => {});
-    }
-  }, []);
 
   // IntersectionObserver to track if hero is in viewport
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         setIsIntersecting(entry.isIntersecting);
-        if (!entry.isIntersecting) {
-          if (videoRef.current) {
-            videoRef.current.pause();
-            videoRef.current.currentTime = 0;
-          }
-          setVideoStatus('playing');
-          setIsVideoPlaying(false);
-        } else {
-          setVideoStatus('playing');
-        }
       },
       { threshold: 0 }
     );
@@ -62,19 +36,29 @@ export const OpeningScene: React.FC = () => {
     };
   }, []);
 
-  // Handle play/pause programmatically based on viewport intersection
+  // Play continuously once revealed and in viewport; pause when scrolled away
   useEffect(() => {
-    if (!videoRef.current) return;
-    
-    if (isIntersecting) {
-      if (videoStatusRef.current === 'playing') {
-        videoRef.current.muted = true;
-        videoRef.current.play().catch(() => {});
-      }
-    } else {
-      videoRef.current.pause();
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (!isRevealed) {
+      video.pause();
+      video.currentTime = 0;
+      return;
     }
-  }, [isIntersecting]);
+
+    if (isIntersecting) {
+      if (!hasStartedAfterRevealRef.current) {
+        video.currentTime = 0;
+        hasStartedAfterRevealRef.current = true;
+      }
+      video.muted = true;
+      video.defaultMuted = true;
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [isIntersecting, isRevealed]);
 
   useGSAP(() => {
     if (!containerRef.current || !videoWrapperRef.current || !contentWrapperRef.current) return;
@@ -110,8 +94,8 @@ export const OpeningScene: React.FC = () => {
           className="absolute inset-0 w-full h-full object-cover z-0 origin-center bg-[#1A2B22] overflow-hidden"
           style={{ willChange: 'transform, border-radius' }}
         >
-          {/* Static Fallback Image - Rendered if video ended, fading, or still loading */}
-          {(!isVideoPlaying || videoStatus === 'ended' || videoStatus === 'fading') && (
+          {/* Static Fallback Image - Shown until video begins playing */}
+          {!isVideoPlaying && (
             <img
               src={heroFallback}
               alt="Hero static background"
@@ -120,33 +104,22 @@ export const OpeningScene: React.FC = () => {
             />
           )}
 
-          {/* Video - Rendered only when active, fades out smoothly */}
-          {videoStatus !== 'ended' && (
-            <video
-              ref={videoRef}
-              autoPlay
-              muted
-              playsInline
-              preload="auto"
-              onPlay={() => setIsVideoPlaying(true)}
-              onEnded={() => {
-                setVideoStatus('fading');
-              }}
-              onTransitionEnd={(e) => {
-                if (e.propertyName === 'opacity') {
-                  setVideoStatus('ended');
-                }
-              }}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-in-out ${
-                videoStatus === 'fading' ? 'opacity-0' : 'opacity-65'
-              }`}
-            >
-              <source
-                src={heroVideo}
-                type="video/webm"
-              />
-            </video>
-          )}
+          {/* Video - Loops continuously while hero section is visible */}
+          <video
+            ref={videoRef}
+            autoPlay={isRevealed}
+            loop
+            muted
+            playsInline
+            preload="auto"
+            onPlay={() => setIsVideoPlaying(true)}
+            className="absolute inset-0 w-full h-full object-cover opacity-65"
+          >
+            <source
+              src={heroVideo}
+              type="video/webm"
+            />
+          </video>
         </div>
 
         {/* Content Wrapper */}
@@ -159,7 +132,7 @@ export const OpeningScene: React.FC = () => {
           <h1 className="font-display font-normal text-[clamp(2.6rem,10vw,96px)] leading-[0.95] tracking-[-1px] sm:tracking-[-2px] text-neutral max-w-7xl animate-fade-rise">
             Building software <br />
             with <span className="text-accent">purpose</span> <br />
-            and <span className="text-accent">craftsmanship.</span>
+            and <span className="text-accent">craftsmanship</span>
           </h1>
 
           {/* Supporting Copy */}
@@ -168,16 +141,16 @@ export const OpeningScene: React.FC = () => {
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row items-center gap-6 mt-12 animate-fade-rise-delay-2">
+          <div className="flex flex-col sm:flex-row items-center gap-4 mt-12 animate-fade-rise-delay-2">
             <a
               href="#editorial-gallery"
-              className="cursor-target inline-block liquid-glass rounded-full px-14 py-5 text-sm font-medium text-neutral hover:scale-[1.03] active:scale-[0.98] transition-all duration-200"
+              className="cursor-target inline-flex items-center justify-center rounded-full bg-text-primary px-10 py-4 text-sm font-medium text-bg-dark hover:bg-accent-hover active:scale-[0.98] transition-[background-color,transform] duration-150"
             >
               View Selected Work
             </a>
             <a
               href="#conversation"
-              className="cursor-target inline-block rounded-full px-10 py-5 text-sm font-medium text-neutral border border-neutral/10 hover:border-neutral/30 hover:bg-neutral/5 transition-all duration-200"
+              className="cursor-target inline-flex items-center justify-center rounded-full px-8 py-4 text-sm font-medium text-neutral border border-border-light bg-bg-elevated/30 hover:border-neutral/30 hover:bg-neutral/5 active:scale-[0.98] transition-[background-color,border-color,transform] duration-150"
             >
               Let's Connect
             </a>

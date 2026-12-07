@@ -91,14 +91,14 @@ const VerticalEditorialCard: React.FC<{ project: ProjectData; index: number; onC
 
   const caption = (
     <div className={`flex flex-col ${isTextDown ? 'mt-8' : 'mb-8'} gap-4`}>
-      <span className="panel-category text-[11px] uppercase tracking-[0.25em] text-neutral/60 font-semibold">
+      <span className="panel-category font-mono text-xs tracking-[0.02em] text-neutral/60 font-medium">
         {project.category}
       </span>
-      <h3 className="panel-title font-display text-2xl md:text-3xl lg:text-4xl text-neutral font-medium tracking-wide uppercase leading-tight">
+      <h3 className="panel-title font-display text-2xl md:text-3xl lg:text-4xl text-neutral font-normal leading-tight">
         {project.title}
       </h3>
       {project.tech && project.tech.length > 0 && (
-        <span className="panel-tech text-xs sm:text-sm tracking-wider text-neutral/50 font-body font-medium uppercase">
+        <span className="panel-tech text-xs sm:text-sm text-neutral/50 font-mono font-normal">
           {project.tech.join(' • ')}
         </span>
       )}
@@ -118,7 +118,7 @@ const VerticalEditorialCard: React.FC<{ project: ProjectData; index: number; onC
         style={{ willChange: 'transform, opacity' }}
       >
         <div className="w-full max-w-4xl mx-auto">
-          <span className="text-[10px] uppercase tracking-[0.3em] text-accent font-semibold mb-6 block">
+          <span className="font-mono text-xs tracking-[0.02em] text-accent font-medium mb-6 block">
             {project.category}
           </span>
           <h3 className="font-display text-3xl md:text-5xl text-neutral font-light leading-[1.1] mb-6">
@@ -186,14 +186,14 @@ const SimpleGridCard: React.FC<{ project: ProjectData; onClick: () => void }> = 
 
   const caption = (
     <div className={`flex flex-col gap-3 ${isTextDown ? 'mt-6' : 'mb-6'}`}>
-      <span className="text-[10px] uppercase tracking-[0.25em] text-neutral/60 font-semibold">
+      <span className="font-mono text-xs tracking-[0.02em] text-neutral/60 font-medium">
         {project.category}
       </span>
-      <h3 className="font-display text-xl md:text-2xl text-neutral font-medium tracking-wide uppercase leading-tight">
+      <h3 className="font-display text-xl md:text-2xl text-neutral font-normal leading-tight">
         {project.title}
       </h3>
       {project.tech && project.tech.length > 0 && (
-        <span className="text-xs tracking-wider text-neutral/50 font-body font-medium uppercase">
+        <span className="text-xs text-neutral/50 font-mono font-normal">
           {project.tech.join(' • ')}
         </span>
       )}
@@ -209,9 +209,9 @@ const SimpleGridCard: React.FC<{ project: ProjectData; onClick: () => void }> = 
     return (
       <article
         onClick={onClick}
-        className="panel bg-surface/20 border border-neutral/5 rounded-xl p-6 md:p-8 cursor-pointer"
+        className="panel bg-surface/20 border border-neutral/10 rounded-xl p-6 md:p-8 cursor-pointer"
       >
-        <span className="text-[10px] uppercase tracking-[0.3em] text-accent font-semibold mb-4 block">
+        <span className="font-mono text-xs tracking-[0.02em] text-accent font-medium mb-4 block">
           {project.category}
         </span>
         <h3 className="font-display text-2xl md:text-3xl text-neutral font-light leading-[1.1] mb-4">
@@ -352,7 +352,7 @@ export const EditorialGallery: React.FC = () => {
           <div className="absolute top-0 left-0 w-full z-20 pointer-events-none">
             <div className="max-w-[1280px] mx-auto px-6 pt-24 pb-12 flex flex-col md:flex-row md:items-end justify-between gap-8 pointer-events-auto">
               <div>
-                <span className="text-xs uppercase tracking-[0.25em] text-accent font-semibold">
+                <span className="font-mono text-xs tracking-[0.02em] text-accent font-medium">
                   02 / Selected Work
                 </span>
               </div>
@@ -403,7 +403,7 @@ export const EditorialGallery: React.FC = () => {
           <div className="absolute top-0 left-0 w-full z-20 pointer-events-none">
             <div className="max-w-[1280px] mx-auto px-6 pt-24 pb-12 flex flex-col md:flex-row md:items-end justify-between gap-8 pointer-events-auto">
               <div>
-                <span className="text-xs uppercase tracking-[0.25em] text-accent font-semibold">
+                <span className="font-mono text-xs tracking-[0.02em] text-accent font-medium">
                   02 / Selected Work
                 </span>
               </div>

@@ -76,7 +76,7 @@ export const Conversation: React.FC = () => {
           {/* Left Column */}
           <div className="lg:col-span-3">
             <div className="sticky top-32 flex flex-col gap-2">
-              <span className="text-xs uppercase tracking-[0.25em] text-accent font-semibold">
+              <span className="font-mono text-xs tracking-[0.02em] text-accent font-medium">
                 06 / Conversation
               </span>
               <h3 className="font-display text-2xl text-neutral font-light mt-2">
@@ -88,56 +88,55 @@ export const Conversation: React.FC = () => {
           {/* Right Column: Contact Form */}
           <div className="lg:col-span-9 flex flex-col gap-20">
             {formSubmitted ? (
-              <div className="liquid-glass p-8 sm:p-10 rounded-3xl flex flex-col gap-4 max-w-2xl border border-accent/20 text-center">
-                <span className="text-2xl">✦</span>
-                <h4 className="font-display text-lg text-neutral font-light">Message received.</h4>
-                <p className="font-body text-sm text-neutral/50">Thanks for reaching out — I'll get back to you soon.</p>
+              <div className="bg-bg-secondary/70 p-8 sm:p-10 rounded-2xl flex flex-col gap-4 max-w-2xl border border-border-light text-center">
+                <h4 className="font-display text-lg text-neutral font-light">Message received</h4>
+                <p className="font-body text-sm text-neutral/60">Thanks for reaching out — I'll get back to you soon.</p>
                 <button
                   onClick={() => setFormSubmitted(false)}
-                  className="cursor-target self-center mt-2 font-body text-xs text-neutral/40 hover:text-neutral/70 underline underline-offset-4 transition-colors duration-200"
+                  className="cursor-target self-center mt-2 font-body text-xs text-neutral/50 hover:text-neutral/80 underline underline-offset-4 transition-colors duration-150"
                 >
                   Send another message
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="liquid-glass p-8 sm:p-10 rounded-3xl flex flex-col gap-6 max-w-2xl border border-neutral/5">
+              <form onSubmit={handleSubmit} className="bg-bg-secondary/70 p-8 sm:p-10 rounded-2xl flex flex-col gap-6 max-w-2xl border border-border-light">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="name" className="font-body text-xs text-neutral/50 uppercase tracking-wider">Your Name</label>
+                    <label htmlFor="name" className="font-body text-xs text-neutral/70">Your Name</label>
                     <input
                       type="text"
                       id="name"
                       required
-                      placeholder="John Doe"
-                      className="font-body text-sm bg-surface/20 border border-neutral/10 rounded-xl px-4 py-3 text-neutral placeholder:text-neutral/20 focus:outline-none focus:border-accent/40 transition-colors"
+                      placeholder="Your name"
+                      className="font-body text-sm bg-bg-dark/40 border border-border-light rounded-xl px-4 py-3 text-neutral placeholder:text-neutral/30 focus:outline-none focus:border-accent/50 transition-colors duration-150"
                     />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="email" className="font-body text-xs text-neutral/50 uppercase tracking-wider">Email Address</label>
+                    <label htmlFor="email" className="font-body text-xs text-neutral/70">Email Address</label>
                     <input
                       type="email"
                       id="email"
                       required
-                      placeholder="john@example.com"
-                      className="font-body text-sm bg-surface/20 border border-neutral/10 rounded-xl px-4 py-3 text-neutral placeholder:text-neutral/20 focus:outline-none focus:border-accent/40 transition-colors"
+                      placeholder="you@example.com"
+                      className="font-body text-sm bg-bg-dark/40 border border-border-light rounded-xl px-4 py-3 text-neutral placeholder:text-neutral/30 focus:outline-none focus:border-accent/50 transition-colors duration-150"
                     />
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="message" className="font-body text-xs text-neutral/50 uppercase tracking-wider">Message</label>
+                  <label htmlFor="message" className="font-body text-xs text-neutral/70">Message</label>
                   <textarea
                     id="message"
                     required
                     rows={5}
-                    placeholder="Tell me about your project or opportunity..."
-                    className="font-body text-sm bg-surface/20 border border-neutral/10 rounded-xl px-4 py-3 text-neutral placeholder:text-neutral/20 focus:outline-none focus:border-accent/40 transition-colors resize-none"
+                    placeholder="Tell me about your project or opportunity"
+                    className="font-body text-sm bg-bg-dark/40 border border-border-light rounded-xl px-4 py-3 text-neutral placeholder:text-neutral/30 focus:outline-none focus:border-accent/50 transition-colors duration-150 resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="cursor-target inline-block liquid-glass rounded-full px-10 py-4 text-sm font-medium text-neutral hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 self-start"
+                  className="cursor-target inline-flex items-center justify-center rounded-full bg-text-primary px-8 py-3.5 text-sm font-medium text-bg-dark hover:bg-accent-hover active:scale-[0.98] transition-[background-color,transform] duration-150 self-start"
                 >
                   Send Message
                 </button>
@@ -154,30 +153,19 @@ export const Conversation: React.FC = () => {
         ref={footerRef}
         className="footer-reveal relative w-full min-h-screen bg-[#0B1C16] overflow-hidden flex flex-col justify-between items-center"
       >
-        {/* Atmospheric background — subtle radial glow */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse 80% 50% at 50% 60%, rgba(212, 190, 114, 0.04) 0%, transparent 70%)',
-          }}
-        />
-
         {/* Top bar: section label + signature */}
         <div className="relative z-10 w-full px-6 sm:px-8 md:px-16 lg:px-20 pt-12 sm:pt-16 flex flex-col sm:flex-row items-start sm:items-start justify-between gap-4 sm:gap-0">
-          <div className="text-[10px] tracking-[0.3em] text-[#F5F0DE]/25 uppercase font-body select-none">
-            06 / CONCLUSION
+          <div className="font-mono text-xs tracking-[0.02em] text-[#F5F0DE]/40 select-none">
+            06 / Conclusion
           </div>
 
           {/* Signature — echoes the about section sign-off */}
-          <div className="flex flex-col items-start sm:items-end gap-1 sm:text-right opacity-70">
-            <p
-              className="text-[#F5F0DE]/35 text-xl md:text-2xl leading-none select-none"
-              style={{ fontFamily: '"Segoe Script", "Bradley Hand ITC", cursive' }}
-            >
+          <div className="flex flex-col items-start sm:items-end gap-1 sm:text-right opacity-75">
+            <p className="font-display text-[#F5F0DE]/50 text-xl md:text-2xl leading-none select-none">
               Kamesh R
             </p>
-            <p className="font-body text-[9px] tracking-[0.22em] uppercase text-[#F5F0DE]/18 select-none">
-              Building software with purpose.
+            <p className="font-mono text-[11px] tracking-[0.02em] text-[#F5F0DE]/30 select-none">
+              Building software with purpose
             </p>
           </div>
         </div>
@@ -261,17 +249,17 @@ export const Conversation: React.FC = () => {
           className="relative z-10 w-full max-w-[1400px] border-t border-neutral/10 pt-10 pb-12 px-6 md:px-8 flex flex-col md:flex-row justify-between items-center gap-8 text-neutral/40 text-xs"
         >
           <div className="flex flex-col gap-1.5 items-center md:items-start font-body">
-            <span className="font-semibold text-[#F5F0DE]/80 text-sm tracking-wide">Designed &amp; Developed by Kamesh R.</span>
-            <span className="text-xs">Full Stack Developer &amp; Tech Craftsman.</span>
+            <span className="font-medium text-[#F5F0DE]/80 text-sm">Designed &amp; Developed by Kamesh R</span>
+            <span className="text-xs">Full Stack Developer &amp; Tech Craftsman</span>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-10 font-body uppercase tracking-widest text-sm font-medium">
+          <div className="flex flex-wrap justify-center gap-8 font-body text-sm font-medium">
             <a href="https://github.com/kameshoffcl-code" target="_blank" rel="noreferrer" className="cursor-target hover:text-[#F5F0DE] transition-colors">GitHub</a>
             <a href="https://www.linkedin.com/in/kamesh-r-702497339/" target="_blank" rel="noreferrer" className="cursor-target hover:text-[#F5F0DE] transition-colors">LinkedIn</a>
             <a href="mailto:kamesh.offcl@gmail.com" className="cursor-target hover:text-[#F5F0DE] transition-colors">Email</a>
           </div>
 
-          <span className="font-body text-xs">&copy; 2026 Kamesh R.</span>
+          <span className="font-body text-xs">&copy; 2026 Kamesh R</span>
         </div>
       </footer>
     </section>

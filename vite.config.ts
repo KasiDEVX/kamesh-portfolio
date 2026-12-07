@@ -14,4 +14,16 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'react-vendor', test: /node_modules[\\/](react|react-dom)[\\/]/ },
+            { name: 'motion', test: /node_modules[\\/](framer-motion|gsap|@gsap|lenis)[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
 })

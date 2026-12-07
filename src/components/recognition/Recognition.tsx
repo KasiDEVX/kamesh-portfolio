@@ -13,54 +13,62 @@ interface Certification {
   year: string;
   description: string;
   skills: string[];
-  verificationLink: string;
+  credentialId?: string;
+  verificationLink?: string;
   image: string;
 }
 
 const certifications: Certification[] = [
   {
-    title: 'AWS Certified Cloud Practitioner',
-    org: 'Amazon Web Services (AWS)',
-    year: 'Completed • February 2026',
-    description: 'Validates a comprehensive understanding of the AWS Cloud ecosystem. Topics include identity management, security protocols, core computation services (EC2, Lambda), scalable storage (S3), relational databases (RDS), and cost optimization models.',
-    skills: ['AWS Cloud', 'IAM Security', 'EC2 & S3', 'Serverless', 'Cloud Architectures', 'Cost Management'],
-    verificationLink: 'https://aws.amazon.com/verification',
+    title: 'ESG Job Simulation',
+    org: 'Tata • Forage',
+    year: 'Completed • December 2025',
+    description:
+      'Completed the Tata ESG Job Simulation on Forage on December 7, 2025. Practical tasks included understanding and analysing client needs, assessing sustainability solutions through a comparative analysis, and presenting a fitment matrix to the client.',
+    skills: ['ESG Strategy', 'Client Needs Analysis', 'Sustainability Solutions', 'Comparative Analysis', 'Fitment Matrix'],
+    credentialId: 'Enrolment Code: ettYZ9NhpNy6nuBl4 • User Code: 69351307187d49737feedac9',
     image: cert1,
   },
   {
-    title: 'Full Stack Open Certification',
-    org: 'University of Helsinki',
-    year: 'Completed • November 2025',
-    description: 'Deep-dive program focused on building resilient, modern React web applications. Explores advanced routing, complex state management using Redux, Node.js/Express backend architectures, relational databases (PostgreSQL), schema building with GraphQL, containerization with Docker, and CI/CD pipelines.',
-    skills: ['React & Redux', 'Node.js & Express', 'PostgreSQL', 'GraphQL', 'TypeScript', 'Docker', 'CI/CD Pipelines'],
-    verificationLink: 'https://studies.helsinki.fi/stats/api/v1/certificates',
+    title: "Ingenium PRAGYAN'26 - Hardware Hackathon",
+    org: 'NIT Tiruchirappalli • Unstop',
+    year: '2026 • Participation',
+    description:
+      "Certificate of Participation awarded to Kamesh R from Ramco Institute of Technology (RIT), Tamil Nadu, competing as Team TEAM DEVX in the Ingenium PRAGYAN'26 - Hardware Hackathon organised by National Institute of Technology (NIT), Tiruchirappalli.",
+    skills: ['Hardware Prototyping', 'Team Collaboration', 'Problem Solving', 'Hackathon Engineering'],
+    verificationLink: 'https://unstop.com/certificate-preview/b22439ab-6db0-41ca-931d-494edff441d7',
     image: cert2,
   },
   {
-    title: 'React Native Expert Certification',
-    org: 'Meta Professional',
-    year: 'Completed • August 2025',
-    description: 'Specialize in cross-platform mobile application development. Focuses on lifecycle modeling, gesture responders, native module integration, responsive layout systems for iOS and Android, offline data persistence, push notifications, and App Store deployment pipelines.',
-    skills: ['React Native', 'Expo', 'iOS & Android Dev', 'Mobile Performance', 'Native Modules', 'Store Deployment'],
-    verificationLink: 'https://www.coursera.org/verify/meta-react-native-expert',
+    title: 'Google Analytics Certification',
+    org: 'Google',
+    year: 'Issued • September 2025',
+    description:
+      'Certified in Google Analytics (issued September 11, 2025; valid through September 11, 2026). Validates proficiency in configuring Google Analytics properties, tracking user behavior, measuring conversions, and interpreting audience insights.',
+    skills: ['Google Analytics', 'Data Tracking', 'Conversion Measurement', 'Audience Insights', 'Web Analytics'],
+    credentialId: 'Certificate ID: 160573187',
+    verificationLink: 'https://skillshop.credential.net/0fc3a0fb-d620-46a4-8dc6-870af6bf3ec0',
     image: cert3,
   },
   {
-    title: 'Algorithms & Computational Complexity',
-    org: 'Stanford Online',
-    year: 'Completed • May 2025',
-    description: 'Rigorous training in algorithm design and complexity theory. Core topics encompass divide-and-conquer methodologies, greedy paradigms, dynamic programming, graph theory (traversals, shortest paths, spanning trees), and resolving NP-complete computational boundaries.',
-    skills: ['Algorithm Design', 'Computational Complexity', 'Graph Algorithms', 'Dynamic Programming', 'NP-Completeness'],
-    verificationLink: 'https://online.stanford.edu/verification',
+    title: 'Basics of Data Structures and Algorithms',
+    org: 'Simplilearn | SkillUP',
+    year: 'Completed • March 2025',
+    description:
+      'Completed the Simplilearn SkillUP online course "Basics of Data Structures and Algorithms" on March 22, 2025, covering foundational data structures, algorithmic problem-solving, and computational efficiency.',
+    skills: ['Data Structures', 'Algorithms', 'Problem Solving', 'Complexity Analysis'],
+    credentialId: 'Certificate Code: 8078640',
     image: cert4,
   },
   {
-    title: 'Advanced UI/UX & Design Systems',
-    org: 'Interaction Design Foundation',
-    year: 'Completed • October 2024',
-    description: 'Mastery of design system mechanics for scalable web applications. Focuses on typographic systems, visual grids, color harmonies, components-as-code mappings, interaction standards, responsive behaviors, and designing with accessibility (WCAG compliance) in mind.',
-    skills: ['Design Systems', 'WCAG Accessibility', 'Color Harmonies', 'Typography Systems', 'Interaction Architecture'],
-    verificationLink: 'https://www.interaction-design.org/members/kamesh/certificate',
+    title: 'AI-Powered Shopping ads Certification',
+    org: 'Google',
+    year: 'Issued • August 2025',
+    description:
+      'Certified in AI-Powered Shopping ads (issued August 29, 2025; valid through August 29, 2026). Demonstrates expertise in leveraging Google AI to optimize Shopping campaigns, product feeds, bidding strategies, and retail performance.',
+    skills: ['AI-Powered Shopping Ads', 'Google Ads', 'Product Feeds', 'Campaign Optimization', 'Retail Marketing'],
+    credentialId: 'Certificate ID: 159515772',
+    verificationLink: 'https://skillshop.credential.net/a4b47ff8-0694-4ee0-89bc-2f98e0cf6eb4',
     image: cert5,
   },
 ];
@@ -146,24 +154,24 @@ export const Recognition: React.FC = () => {
       
       {/* Header Area */}
       <div className="mx-auto max-w-[1400px] w-full flex flex-col gap-4 mb-16">
-        <span className="text-xs uppercase tracking-[0.25em] text-accent font-semibold font-body">
-          05 / CERTIFICATIONS
+        <span className="font-mono text-xs tracking-[0.02em] text-accent font-medium">
+          05 / Certifications
         </span>
         <h3 className="font-display text-[clamp(2.2rem,4.5vw,3.8rem)] text-text-primary font-light leading-tight">
           Recognition through <br />
-          continuous learning.
+          continuous learning
         </h3>
       </div>
 
       {/* Main Grid Container */}
       <div className="mx-auto max-w-[1400px] w-full border-t border-b border-border-light/60 py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
+        <div className="flex flex-wrap justify-center gap-x-12 gap-y-16">
           {certifications.map((cert, idx) => (
             <motion.div
               layoutId={`card-${cert.title}-${id}`}
               key={`card-${cert.title}-${id}`}
               onClick={() => setActive(cert)}
-              className="group cursor-target flex flex-col items-center justify-start text-center relative pt-4"
+              className="group cursor-target w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-2rem)] flex flex-col items-center justify-start text-center relative pt-4"
             >
               {/* Floating Certificate Number */}
               <span className="absolute -top-10 -left-4 font-display text-[6.5rem] leading-none text-[#F5F0DE]/5 select-none z-20 pointer-events-none tracking-tighter font-light">
@@ -173,18 +181,18 @@ export const Recognition: React.FC = () => {
               {/* Certificate Image Thumbnail */}
               <motion.div
                 layoutId={`image-${cert.title}-${id}`}
-                className="w-full aspect-[2/1] rounded-[24px] overflow-hidden bg-[#1A2B22]/30 border border-border-light/10 shadow-sm relative z-10"
+                className="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#1A2B22]/30 border border-border-light relative z-10"
               >
                 <img
                   src={cert.image}
                   alt={cert.title}
-                  className="h-full w-full object-cover filter saturate-75 group-hover:saturate-100 group-hover:scale-[1.02] transition-all duration-500"
+                  className="h-full w-full object-cover filter saturate-75 group-hover:saturate-100 transition-[filter] duration-300"
                 />
               </motion.div>
 
               {/* Title & Organization */}
               <div className="flex flex-col items-center mt-6 max-w-[90%] relative z-10">
-                <span className="font-body text-[10px] text-accent uppercase tracking-widest mb-1.5 opacity-80">
+                <span className="font-mono text-xs text-accent tracking-[0.02em] mb-1.5 opacity-85">
                   {cert.year}
                 </span>
                 <motion.h4
@@ -224,12 +232,12 @@ export const Recognition: React.FC = () => {
             <motion.div
               layoutId={`card-${active.title}-${id}`}
               ref={ref}
-              className="relative w-full max-w-[500px] bg-[#204234] border border-border-light/60 rounded-[32px] overflow-hidden shadow-[0_24px_60px_rgba(14,33,26,0.5)] z-10 my-8 flex flex-col max-h-[90vh]"
+              className="relative w-full max-w-[500px] bg-[#204234] border border-border-light rounded-2xl overflow-hidden shadow-[0_24px_60px_rgba(14,33,26,0.5)] z-10 my-8 flex flex-col max-h-[90vh]"
             >
               {/* Close Button */}
               <button
                 onClick={() => setActive(null)}
-                className="cursor-target absolute top-4 right-4 w-8 h-8 rounded-full border border-border-light/40 hover:border-accent flex items-center justify-center text-text-muted hover:text-text-primary transition-all duration-300 z-50 bg-[#204234]/70 backdrop-blur-sm shadow-md"
+                className="cursor-target absolute top-4 right-4 w-8 h-8 rounded-full border border-border-light hover:border-accent flex items-center justify-center text-text-muted hover:text-text-primary transition-colors duration-150 z-50 bg-[#204234]/85"
                 aria-label="Close details"
               >
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -264,29 +272,31 @@ export const Recognition: React.FC = () => {
                     animate="visible"
                     exit="hidden"
                   >
-                    <span className="font-body text-[10px] text-accent uppercase tracking-widest block mb-1">
+                    <span className="font-mono text-xs text-accent tracking-[0.02em] block mb-1">
                       {active.year} &bull; {active.org}
                     </span>
                     <motion.h3
                       layoutId={`title-${active.title}-${id}`}
-                      className="font-display text-2xl text-text-primary font-light leading-snug tracking-wide"
+                      className="font-display text-2xl text-text-primary font-light leading-snug"
                     >
                       {active.title}
                     </motion.h3>
                   </motion.div>
 
-                  <motion.a
-                    variants={buttonVariants}
-                    initial="hidden"
-                    animate="visible"
-                    exit="hidden"
-                    href={active.verificationLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cursor-target px-5 py-2.5 rounded-full font-body font-semibold text-xs uppercase tracking-wider bg-accent text-bg-dark hover:bg-accent-hover active:scale-[0.98] transition-all duration-200 shrink-0"
-                  >
-                    Verify
-                  </motion.a>
+                  {active.verificationLink && (
+                    <motion.a
+                      variants={buttonVariants}
+                      initial="hidden"
+                      animate="visible"
+                      exit="hidden"
+                      href={active.verificationLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cursor-target px-5 py-2.5 rounded-full font-body font-medium text-xs bg-accent text-bg-dark hover:bg-accent-hover active:scale-[0.98] transition-[background-color,transform] duration-150 shrink-0"
+                    >
+                      Verify
+                    </motion.a>
+                  )}
                 </div>
 
                 {/* Details / Description text */}
@@ -301,12 +311,18 @@ export const Recognition: React.FC = () => {
                     {active.description}
                   </p>
 
+                  {active.credentialId && (
+                    <p className="font-mono text-[11px] text-text-secondary/80 tracking-wide">
+                      {active.credentialId}
+                    </p>
+                  )}
+
                   {/* Skills Acquired */}
                   <motion.div 
                     variants={tagContainerVariants}
                     className="flex flex-col gap-2.5 mt-2"
                   >
-                    <span className="font-body text-[10px] uppercase tracking-widest text-accent-secondary/60 font-semibold">
+                    <span className="font-mono text-xs tracking-[0.02em] text-accent-secondary/80">
                       Skills Acquired
                     </span>
                     <div className="flex flex-wrap gap-1.5">

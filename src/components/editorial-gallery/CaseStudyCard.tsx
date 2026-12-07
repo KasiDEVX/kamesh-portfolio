@@ -25,20 +25,20 @@ export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({
     >
       <motion.span
         layoutId={`${layoutId}-category`}
-        className="panel-category text-[11px] uppercase tracking-[0.25em] text-neutral/60 font-semibold mb-2 block"
+        className="panel-category font-mono text-xs tracking-[0.02em] text-neutral/60 font-medium mb-2 block"
       >
         {project.category}
       </motion.span>
       <motion.h3
         layoutId={`${layoutId}-title`}
-        className="panel-title font-display text-2xl md:text-3xl lg:text-4xl text-neutral font-medium tracking-wide uppercase leading-tight"
+        className="panel-title font-display text-2xl md:text-3xl lg:text-4xl text-neutral font-normal leading-tight"
       >
         {project.title}
       </motion.h3>
       {project.tech && project.tech.length > 0 && (
         <motion.span
           layoutId={`${layoutId}-tech`}
-          className="panel-tech text-xs sm:text-sm tracking-wider text-neutral/50 font-body mt-4 uppercase font-medium block"
+          className="panel-tech text-xs sm:text-sm text-neutral/50 font-mono mt-4 font-normal block"
         >
           {project.tech.join(' • ')}
         </motion.span>
@@ -58,15 +58,15 @@ export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({
     return (
       <motion.div
         layoutId={layoutId}
-        className={`panel flex-shrink-0 flex flex-col justify-center items-start text-left p-8 bg-surface/10 border border-neutral/5 rounded-sm group ${project.widthClass} ${project.alignClass} ${project.marginClass}`}
+        className={`panel flex-shrink-0 flex flex-col justify-center items-start text-left p-8 bg-surface/10 border border-neutral/10 rounded-xl group ${project.widthClass} ${project.alignClass} ${project.marginClass}`}
         onClick={onClick}
-        whileHover={{ y: -4, transition: { duration: 0.3 } }}
+        whileHover={{ y: -4, transition: { duration: 0.2 } }}
         whileTap={{ scale: 0.98 }}
         style={{ cursor: 'pointer' }}
       >
         <motion.span
           layoutId={`${layoutId}-category`}
-          className="text-[10px] uppercase tracking-[0.3em] text-accent font-semibold mb-6 block"
+          className="font-mono text-xs tracking-[0.02em] text-accent font-medium mb-6 block"
         >
           {project.category}
         </motion.span>

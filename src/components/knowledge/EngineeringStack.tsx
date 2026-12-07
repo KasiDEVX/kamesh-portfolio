@@ -184,20 +184,18 @@ const StackRow: React.FC<StackRowProps> = ({
           onClick={onToggle}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
-          className="group relative flex min-h-[84px] w-full items-center bg-transparent px-5 py-5 text-left sm:px-8"
+          className="group relative flex min-h-[84px] w-full items-center bg-transparent px-5 py-5 text-left sm:px-8 hover:bg-bg-elevated/35 transition-colors duration-150"
           style={{ 
-            backgroundColor: isActive ? 'rgba(212, 190, 114, 0.08)' : 'transparent',
-            transition: 'background-color 300ms ease'
+            backgroundColor: isActive ? 'rgba(212, 190, 114, 0.08)' : undefined,
           }}
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-accent-secondary/5 via-transparent to-accent-primary/2 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
           <div className="relative z-10 flex w-full items-center gap-6 lg:gap-8">
             <div
               className="flex min-w-0 flex-none items-center gap-6 lg:gap-8"
               style={{ width: 'clamp(200px, 44vw, 550px)' }}
             >
-              <span className={`shrink-0 font-body text-[11px] uppercase tracking-[0.28em] transition-colors duration-300 ${
-                isActive ? 'text-text-primary/80' : 'text-text-muted/40'
+              <span className={`shrink-0 font-mono text-xs tracking-[0.02em] transition-colors duration-150 ${
+                isActive ? 'text-text-primary/80' : 'text-text-muted/60'
               }`}>
                 Stack
               </span>
@@ -241,7 +239,7 @@ const StackRow: React.FC<StackRowProps> = ({
                 key={idx}
                 className="marquee-part flex flex-shrink-0 items-center text-[#0E211A]"
               >
-                <span className="px-4 font-display text-[clamp(1.15rem,1.9vw,1.6rem)] font-light uppercase leading-none">
+                <span className="px-4 font-display text-[clamp(1.15rem,1.9vw,1.6rem)] font-light leading-none">
                   {technologies.join('  /  ')}
                 </span>
                 <div
@@ -261,7 +259,7 @@ const StackRow: React.FC<StackRowProps> = ({
       >
         <div
           ref={detailInnerRef}
-          className={`grid min-h-0 grid-cols-1 gap-5 px-5 opacity-0 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] ${isActive ? 'border-t border-border-light bg-surface/20 py-4.5 shadow-[0_20px_50px_var(--shadow-medium)]' : ''}`}
+          className={`grid min-h-0 grid-cols-1 gap-5 px-5 opacity-0 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] ${isActive ? 'border-t border-border-light bg-surface/20 py-5' : ''}`}
         >
           <div className="flex flex-col gap-4">
             <p className="font-body text-sm leading-relaxed text-text-secondary/90">
@@ -271,14 +269,14 @@ const StackRow: React.FC<StackRowProps> = ({
 
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4">
-              <span className="font-body text-[11px] uppercase tracking-[0.28em] text-accent-secondary">
+              <span className="font-mono text-xs tracking-[0.02em] text-accent-secondary">
                 Technologies
               </span>
               <div className="flex flex-wrap gap-2">
                 {technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-border-light bg-glass-bg px-3.5 py-1.5 font-mono text-[11px] text-text-secondary hover:text-text-primary hover:border-accent-primary/40 hover:bg-white/5 transition-all duration-300 shadow-sm cursor-target"
+                    className="rounded-full border border-border-light bg-bg-elevated/40 px-3.5 py-1.5 font-mono text-[11px] text-text-secondary hover:text-text-primary hover:border-accent-primary/40 transition-colors duration-150 cursor-target"
                   >
                     {tech}
                   </span>
@@ -287,7 +285,7 @@ const StackRow: React.FC<StackRowProps> = ({
             </div>
 
             <div className="flex flex-col gap-4">
-              <span className="font-body text-[11px] uppercase tracking-[0.28em] text-accent-secondary">
+              <span className="font-mono text-xs tracking-[0.02em] text-accent-secondary">
                 Philosophy
               </span>
               <p className="font-body text-[13px] leading-relaxed text-text-secondary/80">
@@ -307,8 +305,8 @@ export const EngineeringStack: React.FC = () => {
   return (
     <section className="relative w-full px-6 md:px-8 lg:px-12" id="skills">
       <div className="mx-auto max-w-[1400px] w-full py-12 md:py-16 lg:py-20 flex flex-col gap-2.5">
-        <span className="text-xs uppercase tracking-[0.25em] text-accent-secondary font-semibold font-body animate-fade-rise">
-          04 / ENGINEERING STACK
+        <span className="font-mono text-xs tracking-[0.02em] text-accent-secondary font-medium animate-fade-rise">
+          04 / Engineering Stack
         </span>
         <h3 className="font-display text-[clamp(2.2rem,4.5vw,3.8rem)] text-text-primary font-light leading-tight animate-fade-rise-delay">
           Tools, Systems &amp; Craftsmanship
